@@ -10,7 +10,7 @@ Use third-party controllers on a jailbroken PS5 (FW 7.00 – 13.60, plus **14.42
 
 This is a fork of [jpemendonca/OmniPad-CE](https://github.com/jpemendonca/OmniPad-CE) with a build for PS5 firmware 14.42.
 
-- **Download:** open [this build](https://github.com/TheInfamousToTo/OmniPad-CE/actions/runs/52076715348), sign in to GitHub, and get `OmniPad-CE-fw1442` under **Artifacts**. Unzip it and send `OmniPad-CE.elf` to the PS5. The download expires on 27 March 2027.
+- **Download:** get `OmniPad-CE.elf` from the [14.42 release](https://github.com/TheInfamousToTo/OmniPad-CE/releases/tag/v1.7.6-fw1442) and send it to the PS5.
 - **Source:** the [`feat/fw1442-build`](https://github.com/TheInfamousToTo/OmniPad-CE/tree/feat/fw1442-build) branch. The `main` branch here has the original code, without 14.42 support.
 - **Tested on a PS5, FW 14.42:** 8BitDo Ultimate 2C and 8BitDo Ultimate 2 on their 2.4 GHz dongles, both at the same time. Bluetooth adapters are not tested on 14.42.
 - **Updates:** on 14.42, do not press **Update** on the dashboard or install OmniPad CE from the original project's catalog until an official release supports 14.42. Both install the original release, which does not.
