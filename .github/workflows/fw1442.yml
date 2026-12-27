@@ -34,11 +34,18 @@ jobs:
           grep -q 'case 0x14420000:' "$RUNNER_TEMP/sdk-src/crt/kernel.c"
           make -C "$RUNNER_TEMP/sdk-src" DESTDIR="$RUNNER_TEMP/sdk" install > sdk.log 2>&1 || { tail -50 sdk.log; exit 1; }
 
+      # Same files as release 1.7.6. The licence comes from that release: kernel.org moved its copy.
       - name: Realtek Bluetooth firmware
         run: |
-          sh tools/get-bt-firmware.sh
-          test "$(head -c 8 firmware/rtl_bt/rtl8761bu_fw.bin)" = Realtech
-          sha256sum firmware/rtl_bt/*
+          mkdir -p firmware/rtl_bt && cd firmware/rtl_bt
+          base=https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/rtl_bt
+          curl -sSfL --retry 3 -O "$base/rtl8761bu_fw.bin" -O "$base/rtl8761bu_config.bin"
+          curl -sSfL --retry 3 -O https://github.com/jpemendonca/OmniPad-CE/releases/download/v1.7.6/LICENCE.rtlwifi_firmware.txt
+          sha256sum -c <<'SUMS'
+          1d7a9597349ad89344fa16c1913d3e39e9a12e966e417ca16871bc79bbe59edb  rtl8761bu_fw.bin
+          6c28a3f07c6a30ed208c4b64862a23f02b7d93543ea980edd24df16bab45095f  rtl8761bu_config.bin
+          a61351665b4f264f6c631364f85b907d8f8f41f8b369533ef4021765f9f3b62e  LICENCE.rtlwifi_firmware.txt
+          SUMS
 
       - name: Payload build, no warnings allowed
         run: |
