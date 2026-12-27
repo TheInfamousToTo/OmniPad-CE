@@ -1,0 +1,57 @@
+# Test build for PS5 firmware 14.42. No SDK release has its kernel offsets yet, so the SDK is built
+# from the commit that added them. The gate workflow runs the tests.
+name: fw1442
+
+on:
+  push:
+    branches: [feat/fw1442-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SDK_COMMIT: dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang-18 lld-18 llvm-18 make curl >/dev/null
+          for t in clang clang++ llvm-config; do sudo ln -sf "/usr/bin/$t-18" "/usr/local/bin/$t"; done
+          sudo ln -sf /usr/bin/ld.lld-18 /usr/local/bin/ld.lld
+
+      - name: PS5 Payload SDK with 14.42
+        run: |
+          git clone -q https://github.com/ps5-payload-dev/sdk.git "$RUNNER_TEMP/sdk-src"
+          git -C "$RUNNER_TEMP/sdk-src" checkout -q "$SDK_COMMIT"
+          grep -q 'case 0x14420000:' "$RUNNER_TEMP/sdk-src/crt/kernel.c"
+          make -C "$RUNNER_TEMP/sdk-src" DESTDIR="$RUNNER_TEMP/sdk" install > sdk.log 2>&1 || { tail -50 sdk.log; exit 1; }
+
+      - name: Realtek Bluetooth firmware
+        run: |
+          sh tools/get-bt-firmware.sh
+          test "$(head -c 8 firmware/rtl_bt/rtl8761bu_fw.bin)" = Realtech
+          sha256sum firmware/rtl_bt/*
+
+      - name: Payload build, no warnings allowed
+        run: |
+          set -o pipefail
+          PS5_PAYLOAD_SDK="$RUNNER_TEMP/sdk" make -f tools/ps5.mk BUILD_NUM=1442 2>&1 | tee build.log
+          if grep -n "warning:" build.log; then exit 1; fi
+          cp firmware/rtl_bt/LICENCE.rtlwifi_firmware.txt dist/
+          sha256sum dist/OmniPad-CE.elf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OmniPad-CE-fw1442
+          path: |
+            dist/OmniPad-CE.elf
+            dist/LICENCE.rtlwifi_firmware.txt
+          if-no-files-found: error
