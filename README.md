@@ -1,10 +1,21 @@
 # OmniPad CE (Community Edition)
 
-Use third-party controllers on a jailbroken PS5 (FW 7.00 – 13.60). They plug in over USB, connect through a 2.4 GHz dongle, or connect over Bluetooth through a USB adapter. Each one shows up on the console as a DualSense for players 2 to 4.
+Use third-party controllers on a jailbroken PS5 (FW 7.00 – 13.60, plus **14.42** with this fork's build). They plug in over USB, connect through a 2.4 GHz dongle, or connect over Bluetooth through a USB adapter. Each one shows up on the console as a DualSense for players 2 to 4.
 
-[![Firmware](https://img.shields.io/badge/Firmware-7.00%20%E2%86%92%2013.60-00b4d8?style=flat-square)](docs/FIRMWARE_1360_GUIDE.md)
+[![Firmware](https://img.shields.io/badge/Firmware-7.00%20%E2%86%92%2013.60%20%2B%2014.42-00b4d8?style=flat-square)](docs/FIRMWARE_1360_GUIDE.md)
 [![Language](https://img.shields.io/badge/Language-C99-f59e0b?style=flat-square)](src/)
 [![License](https://img.shields.io/badge/License-GPL%20v3.0-blue?style=flat-square)](LICENSE)
+
+## Firmware 14.42
+
+This is a fork of [jpemendonca/OmniPad-CE](https://github.com/jpemendonca/OmniPad-CE) with a build for PS5 firmware 14.42.
+
+- **Download:** open [this build](https://github.com/TheInfamousToTo/OmniPad-CE/actions/runs/52076715348), sign in to GitHub, and get `OmniPad-CE-fw1442` under **Artifacts**. Unzip it and send `OmniPad-CE.elf` to the PS5. The download expires on 27 March 2027.
+- **Source:** the [`feat/fw1442-build`](https://github.com/TheInfamousToTo/OmniPad-CE/tree/feat/fw1442-build) branch. The `main` branch here has the original code, without 14.42 support.
+- **Tested on a PS5, FW 14.42:** 8BitDo Ultimate 2C and 8BitDo Ultimate 2 on their 2.4 GHz dongles, both at the same time. Bluetooth adapters are not tested on 14.42.
+- **Updates:** on 14.42, do not press **Update** on the dashboard or install OmniPad CE from the original project's catalog until an official release supports 14.42. Both install the original release, which does not.
+
+The build combines the original project's own `fix/fw14-launcher` branch with a newer PS5 Payload SDK. The SDK change is offered to the original project in [pull request 46](https://github.com/jpemendonca/OmniPad-CE/pull/46).
 
 **Em português: [Comece aqui](docs/COMECE_AQUI.md)**, o passo a passo e o que fazer se não funcionar.
 
@@ -28,7 +39,8 @@ Use third-party controllers on a jailbroken PS5 (FW 7.00 – 13.60). They plug i
 |---|---|:---:|
 | Sony DualShock 4 (CUH-ZCT1) | Bluetooth, through a USB adapter | ✅ Tested on a PS5, FW 13.60 |
 | Sony DualShock 4 (CUH-ZCT1) | USB cable | ✅ Tested on a PS5, FW 13.60 |
-| 8BitDo Ultimate 2C | 2.4 GHz dongle or USB-C cable | ✅ Tested on a PS5, FW 13.60 |
+| 8BitDo Ultimate 2C | 2.4 GHz dongle or USB-C cable | ✅ Tested on a PS5, FW 13.60, and FW 14.42 (dongle) |
+| 8BitDo Ultimate 2 | 2.4 GHz dongle | ✅ Tested on a PS5, FW 14.42 |
 | Machenike G5 Pro / G5 Pro Max SE | 2.4 GHz dongle or USB-C cable | ✅ Tested on a PS5, FW 13.60 |
 | GameSir G7 Pro (WUCHANG, HID mode) | USB cable or 2.4 GHz dongle | ✅ Confirmed by the community (FW 13.60) |
 | GameSir G7 Pro 8K | 2.4 GHz dongle | ✅ Reported working by the community |
@@ -59,7 +71,7 @@ Full tables with VID:PID: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Quick start
 
-1. Download `OmniPad-CE.elf` from [Releases](../../releases).
+1. Download `OmniPad-CE.elf` from the original project's [Releases](https://github.com/jpemendonca/OmniPad-CE/releases). On firmware 14.42, use the [14.42 build](#firmware-1442) instead.
 2. Get it to the PS5 **and start it**. Sending the file is not enough. Any payload loader works, and these are common:
    - **Prospero Manager:** send `OmniPad-CE.elf`, then press **Launch**.
    - **USB drive and a payload manager:** copy `OmniPad-CE.elf` to the root of a USB drive formatted as exFAT, plug it into the PS5, and start it from your payload manager.
